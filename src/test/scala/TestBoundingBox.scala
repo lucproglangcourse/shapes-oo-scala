@@ -1,26 +1,23 @@
 package edu.luc.cs.laufer.cs371.shapes
 
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.Assertions.assertEquals
-
 import TestFixtures.*
 import Shape.*
 
-class TestBoundingBox:
+/** Checks the position and dimensions of shape bounding boxes. */
+class TestBoundingBox extends munit.FunSuite:
 
-  def testBoundingBox(s: Shape, x: Int, y: Int, width: Int, height: Int): Unit =
-    val Location(u, v, Rectangle(w, h)) = boundingBox(s) : @unchecked
-    assertEquals(x, u)
-    assertEquals(y, v)
-    assertEquals(width, w)
-    assertEquals(height, h)
+  /** Checks all four components of a rectangular bounding box. */
+  private def testBoundingBox(s: Shape, x: Int, y: Int, width: Int, height: Int): Unit =
+    val Location(u, v, Rectangle(w, h)) = boundingBox(s): @unchecked
+    assertEquals(u, x)
+    assertEquals(v, y)
+    assertEquals(w, width)
+    assertEquals(h, height)
 
-  @Test
-  def testSimpleRectangle(): Unit =
+  test("testSimpleRectangle"):
     testBoundingBox(simpleRectangle, 0, 0, 80, 120)
 
-  @Test
-  def testSimpleLocation(): Unit =
+  test("testSimpleLocation"):
     testBoundingBox(simpleLocation, 70, 30, 80, 120)
 
   // TODO reenable these commented-out tests after adding the missing case classes
