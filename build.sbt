@@ -11,9 +11,8 @@ scalacOptions ++= Seq(
   "-Wvalue-discard",
   "-Wnonunit-statement",
   "-Yexplicit-nulls",
-  "-Wsafe-init",
-  "-Werror"
-)
+  "-Wsafe-init"
+) ++ Option.when(sys.env.contains("CI"))("-Werror")
 
 libraryDependencies ++= Seq(
   "org.creativescala"    %% "doodle"            % "0.34.0",
