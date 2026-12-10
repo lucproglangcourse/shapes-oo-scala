@@ -16,7 +16,7 @@ scalacOptions ++= Seq(
 
 libraryDependencies ++= Seq(
   "org.creativescala"    %% "doodle"            % "0.34.0",
-  "org.scalameta" %% "munit" % "1.2.4" % Test
+  "org.scalameta" %% "munit" % "1.3.6" % Test
 )
 
 enablePlugins(ScraiPlugin)
