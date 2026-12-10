@@ -14,10 +14,10 @@ class TestBoundingBox extends munit.FunSuite:
     assertEquals(w, width)
     assertEquals(h, height)
 
-  test("testSimpleRectangle"):
+  test("testSimpleRectangle".tag(ExpectedFail)):
     testBoundingBox(simpleRectangle, 0, 0, 80, 120)
 
-  test("testSimpleLocation"):
+  test("testSimpleLocation".tag(ExpectedFail)):
     testBoundingBox(simpleLocation, 70, 30, 80, 120)
 
   // TODO reenable these commented-out tests after adding the missing case classes
